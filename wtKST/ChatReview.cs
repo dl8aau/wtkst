@@ -14,9 +14,21 @@ namespace wtKST
             this.dataGridView1.DataSource = table;
             this.Text = call;
             // Message column should go full width
-            this.dataGridView1.Columns["Message"].AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+            this.dataGridView1.Columns["MSG"].AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
             // Time column does not need to display date..
             this.dataGridView1.Columns["Time"].DefaultCellStyle.Format = "HH:mm:ss";
+            this.dataGridView1.Columns["Time"].DisplayIndex = 0;
+            this.dataGridView1.Columns["CALL"].DisplayIndex = 1;
+            this.dataGridView1.Columns["NAME"].DisplayIndex = 2;
+            this.dataGridView1.Columns["RECIPIENT"].DisplayIndex = 3;
+            this.dataGridView1.Columns["MSG"].DisplayIndex = 4;
+
+            this.dataGridView1.Columns["Time"].HeaderText = "Time";
+            this.dataGridView1.Columns["CALL"].HeaderText = "From";
+            this.dataGridView1.Columns["RECIPIENT"].HeaderText = "To";
+            this.dataGridView1.Columns["NAME"].HeaderText = "Name";
+            this.dataGridView1.Columns["MSG"].HeaderText = "Message";
+
         }
 
         private void dataGridView1_Enter(object sender, EventArgs e)
@@ -55,7 +67,7 @@ namespace wtKST
         {
             foreach (DataGridViewRow Myrow in dataGridView1.Rows)
             {
-                if (Myrow.Cells["From"].Value.ToString().Equals(this.Text)) // to or from Call
+                if (Myrow.Cells["RECIPIENT"].Value.ToString().Equals(this.Text)) // to or from Call
                 {
                     // green 200
                     Myrow.DefaultCellStyle.BackColor = Color.FromArgb(0xFF, 0xA5, 0xD6, 0xA7);
@@ -83,7 +95,7 @@ namespace wtKST
             float textHeight = textSize.Height;
             float textWidth = e.Graphics.MeasureString(text + text, e.CellStyle.Font, e.CellBounds.Width, sf).Width
                 - textSize.Width;
-            if (e.ColumnIndex == dataGridView1.Columns["Message"].Index)
+            if (e.ColumnIndex == dataGridView1.Columns["MSG"].Index)
             {
                 // only deal with the second (message) column
                 // find all matches of (nn.)nnn - at least 3 digits

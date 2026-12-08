@@ -3086,24 +3086,14 @@ namespace wtKST
 
             if (!String.IsNullOrEmpty(call))
             {
-                DataTable chat_review_table = new DataTable("ChatReviewTable");
-                chat_review_table.Columns.Add("Time", typeof(DateTime));
-                chat_review_table.Columns.Add("From");
-                chat_review_table.Columns.Add("Message");
-
                 string call_cut = WCCheck.WCCheck.SanitizeCall(call);
-                DataRow[] selectRow = KST.MSG_findcall(call_cut);
-                foreach (var msg_row in selectRow) // potential issue: collection may change while this executes
-                {
-                    //Console.WriteLine(msg_row["TIME"].ToString() + " " + msg_row["CALL"].ToString() + " -> " + msg_row["RECIPIENT"].ToString() + " " + msg_row["MSG"].ToString());
-                    chat_review_table.Rows.Add(msg_row["TIME"], msg_row["CALL"], msg_row["MSG"]);
-                }
-                // we need to sort by time - so that the newest entry is the first
-                DataView view = chat_review_table.DefaultView;
-                view.Sort = "TIME DESC";
+
+                string filter = string.Format("[CALL] LIKE '*{0}*' OR [RECIPIENT] LIKE '*{0}*'", call);
+                string sort = "TIME DESC";
+                DataView view = KST.registerMSGView(filter, sort);
 
                 ChatReview cr = new ChatReview(view, call);
-                cr.ShowDialog();
+                cr.Show(this);
             }
         }
 

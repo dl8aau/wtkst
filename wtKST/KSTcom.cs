@@ -455,7 +455,10 @@ namespace wtKST
             public DataRow msg { get; private set; }
         }
 
-
+        public DataView registerMSGView(string RowFilter, string Sort)
+        {
+            return new DataView(MSG, RowFilter, Sort, DataViewRowState.CurrentRows);
+        }
 
         private void Receive_USR(string s)
         {
