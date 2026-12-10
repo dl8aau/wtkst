@@ -31,8 +31,6 @@ namespace wtKST
 
         private KSTcom KST;
 
-        public DataTable MYMSG = new DataTable("MYMSG");
-
         private QRVdb qrv = new QRVdb(BANDS);
 
         public DataTable CALL = new DataTable("CALL");
